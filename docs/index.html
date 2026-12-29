@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading digits in spikes: a spiking neural network</title>
+  <meta name="description" content="A spiking neural network reads handwritten digits recorded by an event camera. Watch every spike in 3D, or draw your own digit.">
+  <meta name="theme-color" content="#0a3c40">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a3c40'/%3E%3Cpath d='M4 21h7l4-15 4 20 3-5h6' fill='none' stroke='%23ff6f52' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="vendor/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="stage" aria-label="The network at work">
+      <canvas id="scene" role="img" aria-label="3D view of the network. Events from the camera flow into the first layer, and spikes travel through three more layers to ten output neurons, one for each digit."></canvas>
+      <header>
+        <h1>Reading digits in spikes</h1>
+        <p>An event camera watches a handwritten digit. A spiking neural network names it, one spike at a time.</p>
+      </header>
+      <p id="shot" aria-hidden="true"></p>
+
+      <div class="deck">
+        <div class="verdict">
+          <p id="message" role="status">Loading the network…</p>
+          <div class="actions">
+            <button id="next" type="button" disabled>Next recording</button>
+            <button id="draw" type="button" class="outline" disabled>Draw a digit</button>
+          </div>
+        </div>
+        <figure class="raster">
+          <figcaption><span>Spikes from the ten output neurons</span> <span id="clock">0 ms</span></figcaption>
+          <canvas id="raster" aria-hidden="true"></canvas>
+          <div class="transport">
+            <button id="play" type="button" class="icon" aria-label="Pause" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+            <input id="time" type="range" min="0" max="1000" value="0" aria-label="Position in the recording" disabled>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band neuron" aria-labelledby="neuron-title">
+      <div>
+        <h2 id="neuron-title">Every neuron is a leaky bucket</h2>
+        <p>A spike pours a little voltage in. The voltage leaks away again. If enough spikes arrive close together, it reaches the threshold and the neuron fires a spike of its own.</p>
+        <p>So timing matters. Press the button slowly and nothing happens. Press it quickly and the neuron fires.</p>
+        <div class="actions"><button id="poke" type="button">Send a spike</button></div>
+        <label for="leak">Voltage kept each step <output id="leak-value" for="leak">90%</output></label>
+        <input id="leak" type="range" min="70" max="99" value="90">
+      </div>
+      <figure>
+        <canvas id="trace" role="img" aria-label="Voltage of one neuron over time, with its threshold"></canvas>
+        <figcaption>Spikes fired: <strong id="fired">0</strong></figcaption>
+      </figure>
+    </section>
+
+    <section class="band early" aria-labelledby="early-title">
+      <div>
+        <h2 id="early-title">It answers before the recording ends</h2>
+        <p id="early-text"></p>
+      </div>
+      <figure>
+        <figcaption>Test recordings named correctly, by how much the network has seen</figcaption>
+        <div id="curve"></div>
+        <details><summary>Show the numbers</summary><table id="curve-table"><thead><tr><th scope="col">Seen</th><th scope="col">Correct</th></tr></thead><tbody></tbody></table></details>
+      </figure>
+      <dl id="facts"></dl>
+    </section>
+  </main>
+
+  <footer class="band">
+    <p>The network runs inside your browser, so your drawings never leave your device. Recordings come from <a href="https://www.garrickorchard.com/datasets/n-mnist">N-MNIST</a> by Garrick Orchard and colleagues. <a href="https://github.com/zittavictor/Spiking-Neural-Networks">See the code on GitHub</a></p>
+  </footer>
+
+  <dialog id="pad" aria-labelledby="pad-title">
+    <h2 id="pad-title">Draw one digit</h2>
+    <p id="pad-hint">A simulated event camera will then record it.</p>
+    <canvas id="ink" width="280" height="280" aria-label="Drawing area"></canvas>
+    <div class="actions">
+      <button id="record" type="button">Record it</button>
+      <button id="wipe" type="button" class="outline">Clear</button>
+      <button id="close" type="button" class="outline">Close</button>
+    </div>
+  </dialog>
+
+  <noscript><p class="band">This page needs JavaScript to run the network.</p></noscript>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

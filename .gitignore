@@ -1,0 +1,8 @@
+data/nmnist/*.zip
+data/nmnist/*.npz
+__pycache__/
+.pytest_cache/
+.venv/
+*.log
+data/nmnist/Train/
+data/nmnist/Test/
