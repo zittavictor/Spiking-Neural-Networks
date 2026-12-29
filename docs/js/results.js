@@ -41,7 +41,7 @@ export function drawResults(results, calm) {
   </svg>`;
   const svg = box.firstChild, mark = svg.querySelector(".mark");
   const point = (p) => {
-    const px = x(p.ms), py = y(p.accuracy), text = mark.querySelector("text"), leftSide = px > W - 200;
+    const px = x(p.ms), py = y(p.accuracy), text = mark.querySelector("text"), leftSide = px > W - 158;
     mark.querySelector(".stem").setAttribute("d", `M${px} ${py}V${H - B}`);
     mark.querySelector("circle").setAttribute("cx", px); mark.querySelector("circle").setAttribute("cy", py);
     text.textContent = `${percent(p.accuracy)} after ${p.ms} ms`;
